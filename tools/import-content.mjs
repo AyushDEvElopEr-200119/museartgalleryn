@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Pulls the gallery's own content from musegallerie.com (WooCommerce shop +
-// pages) into content/db.json and content/media/. The static site is then
-// built from those files by tools/mirror.mjs — nothing is fetched at runtime.
+// pages) into content/db.json and public/media/gallerie/. The Next.js app reads
+// those files at build time — nothing is fetched at runtime.
 //
-//   node tools/import-content.mjs
+//   node tools/import-content.mjs && node tools/thumbs.mjs
 //
-// content/db.json is plain JSON and safe to edit by hand. To swap an image,
-// replace the file under content/media/ (same name) or change its path in
-// db.json, then re-run `node tools/mirror.mjs --offline`.
+// Re-running overwrites content/db.json, so hand edits there (artist
+// attributions, featured flags) are lost. Run tools/thumbs.mjs afterwards to
+// make the smaller grid images in public/media/thumbs/.
 
 import fs from 'node:fs/promises'
 import { existsSync } from 'node:fs'
@@ -18,7 +18,7 @@ const SRC = 'https://musegallerie.com'
 const ROOT = path.resolve(import.meta.dirname, '..')
 const CACHE = path.join(ROOT, '.cache')
 const CONTENT = path.join(ROOT, 'content')
-const MEDIA = path.join(CONTENT, 'media')
+const MEDIA = path.join(ROOT, 'public', 'media')
 const UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
 

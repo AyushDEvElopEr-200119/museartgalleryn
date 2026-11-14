@@ -1,0 +1,211 @@
+import Link from "next/link";
+import HeroSlider from "@/components/HeroSlider";
+import Reveal from "@/components/Reveal";
+import { ContactForm } from "@/components/Forms";
+import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "@/components/icons";
+import { SectionHeading } from "@/components/ui";
+import {
+  artistName,
+  artists,
+  artworkImage,
+  categories,
+  exhibitionDates,
+  exhibitions,
+  selectedWorks,
+  site,
+  thumb,
+  whatsappLink,
+  worksInCategory,
+} from "@/lib/data";
+
+export default function HomePage() {
+  const works = selectedWorks();
+  const featured = artists.filter((a) => a.featured).slice(0, 8);
+  const [bigCat, ...otherCats] = categories;
+
+  return (
+    <>
+      <HeroSlider slides={site.hero} />
+
+      {/* Categories */}
+      <Reveal className="bg-background px-6 py-24 md:px-12 md:py-32">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading eyebrow="The Collection" title="Explore Our Categories" link={{ href: "/collection" }} />
+          <div className="grid gap-4 md:grid-cols-[1.4fr_1fr] md:gap-6">
+            {bigCat && <CategoryTile c={bigCat} big />}
+            <div className="grid gap-4 md:gap-6">
+              {otherCats.map((c) => (
+                <CategoryTile key={c.slug} c={c} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </Reveal>
+
+      {/* Selected works */}
+      <Reveal className="bg-surface py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-6 md:px-12">
+          <SectionHeading eyebrow="Gallery" title="Selected Works" link={{ href: "/collection/paintings" }} />
+        </div>
+        <div className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 md:px-[max(3rem,calc((100vw-80rem)/2+3rem))]">
+          {works.map((a) => (
+            <Link
+              key={a.code}
+              data-reveal="right"
+              href={`/artwork/${a.code}`}
+              className="group w-[62vw] shrink-0 snap-start sm:w-[260px]"
+            >
+              <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-surface-alt">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={thumb(artworkImage(a))} alt={a.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              </div>
+              <p className="mt-3 line-clamp-1 text-sm text-foreground">{a.title}</p>
+              <p className="text-xs text-text-muted">{a.medium}</p>
+              <p className="mt-1 flex items-center gap-2 text-xs">
+                <span className="font-mono text-text-muted">#{a.code}</span>
+                {a.price && <span className="font-medium text-accent">{a.price}</span>}
+              </p>
+            </Link>
+          ))}
+        </div>
+      </Reveal>
+
+      {/* Featured artists */}
+      {featured.length > 0 && (
+        <Reveal className="bg-background py-24 md:py-32">
+          <div className="mx-auto max-w-7xl px-6 md:px-12">
+            <SectionHeading eyebrow="Our Artists" title="Featured Artists" link={{ href: "/artist" }} />
+            <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+              {featured.map((a) => (
+                <Link key={a.slug} data-reveal href={`/artist/${a.slug}`} className="group">
+                  <div className="relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-xl bg-surface-alt">
+                    {a.photoUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={thumb(a.photoUrl)} alt={artistName(a)} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    ) : (
+                      <span className="text-5xl font-light text-text-muted">{artistName(a).charAt(0)}</span>
+                    )}
+                  </div>
+                  <p className="mt-3 text-sm font-medium text-foreground group-hover:text-accent">{artistName(a)}</p>
+                  <p className="text-xs text-text-muted">{[a.city, a.country].filter(Boolean).join(", ")}</p>
+                  {a.bio && <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-text-secondary">{a.bio}</p>}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      )}
+
+      {/* Exhibitions */}
+      {exhibitions.length > 0 && (
+        <Reveal className="bg-surface px-6 py-24 md:px-12 md:py-32">
+          <div className="mx-auto max-w-7xl">
+            <SectionHeading eyebrow="Exhibitions" title="Previous & Current" link={{ href: "/exhibition" }} />
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {exhibitions.slice(0, 3).map((e) => (
+                <Link key={e.slug} data-reveal href={`/exhibition/${e.slug}`} className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-ink">
+                  {e.coverImageUrl && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={e.coverImageUrl} alt={e.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-6">
+                    <p className="text-[10px] uppercase tracking-[0.25em] text-white/60">{exhibitionDates(e)}</p>
+                    <h3 className="mt-2 text-2xl font-light text-white">{e.title}</h3>
+                    <span className="mt-4 flex items-center justify-center gap-2 rounded-full bg-white/10 py-2.5 text-xs text-white backdrop-blur-md transition-colors group-hover:bg-white group-hover:text-ink">
+                      View Exhibition <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      )}
+
+      {/* Contact */}
+      <Reveal className="bg-surface px-6 pb-20 md:px-12 md:pb-28">
+        <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-center">
+          <div>
+            <span data-reveal className="text-xs uppercase tracking-[0.3em] text-accent">
+              Get in Touch
+            </span>
+            <h2 data-reveal className="mt-3 text-3xl font-light text-foreground md:text-5xl">
+              Begin Your Art Journey
+            </h2>
+            <p data-reveal className="mt-5 max-w-md text-sm leading-relaxed text-text-secondary md:text-base">
+              Whether you are looking to acquire a piece, learn about an artist, or visit our gallery — we would love to hear from you.
+            </p>
+            <ul data-reveal className="mt-8 space-y-4 text-sm text-text-secondary">
+              <li>
+                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="flex items-center gap-3 hover:text-accent">
+                  <IconDot>
+                    <Phone className="h-4 w-4" />
+                  </IconDot>
+                  {site.phone}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${site.email}`} className="flex items-center gap-3 hover:text-accent">
+                  <IconDot>
+                    <Mail className="h-4 w-4" />
+                  </IconDot>
+                  {site.email}
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <IconDot>
+                  <MapPin className="h-4 w-4" />
+                </IconDot>
+                {site.address}
+              </li>
+            </ul>
+            <a
+              data-reveal
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-5 py-2.5 text-sm text-accent transition-colors hover:bg-accent hover:text-white"
+            >
+              <MessageCircle className="h-4 w-4" /> Chat on WhatsApp <ArrowRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+          <div data-reveal="right" className="rounded-2xl bg-background p-6 shadow-sm md:p-8">
+            <h3 className="text-base font-medium text-foreground">Send a Message</h3>
+            <p className="mb-6 mt-1 text-xs text-text-muted">We reply within 24 hours</p>
+            <ContactForm email={site.email} compact />
+          </div>
+        </div>
+      </Reveal>
+    </>
+  );
+}
+
+function IconDot({ children }: { children: React.ReactNode }) {
+  return <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">{children}</span>;
+}
+
+function CategoryTile({ c, big = false }: { c: (typeof categories)[number]; big?: boolean }) {
+  const count = worksInCategory(c.id).length;
+  return (
+    <Link
+      data-reveal
+      href={`/collection/${c.slug}`}
+      className={`group relative block overflow-hidden rounded-2xl bg-ink ${big ? "aspect-[4/3] md:aspect-auto md:min-h-[520px]" : "aspect-[16/9] md:aspect-auto md:min-h-[247px]"}`}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={thumb(c.image)} alt={c.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.25em] text-white/60">{count} works</p>
+          <h3 className={`mt-1 font-light text-white ${big ? "text-3xl md:text-4xl" : "text-2xl"}`}>{c.name}</h3>
+          <p className="mt-1 line-clamp-2 max-w-md text-xs text-white/70">{c.description}</p>
+        </div>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-colors group-hover:bg-white group-hover:text-ink">
+          <ArrowUpRight className="h-4 w-4" />
+        </span>
+      </div>
+    </Link>
+  );
+}

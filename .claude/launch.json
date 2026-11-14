@@ -2,10 +2,13 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "muse-static",
-      "runtimeExecutable": "node",
-      "runtimeArgs": ["tools/serve.mjs", "4173"],
-      "port": 4173
+      "name": "muse-next",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 3000
     }
   ]
 }

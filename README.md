@@ -1,42 +1,58 @@
-# Muse Gallerie — static site
+# Muse Gallerie
 
-A fully static site (no server, no API). `site/` is the output; everything in it is generated.
+Website for Muse Gallerie, an art gallery in Muscat, Oman. Built with Next.js (App Router), Tailwind CSS and GSAP. Every page is generated at build time from JSON files. There is no database, API or server code, so it deploys to Vercel with no settings.
 
-## View it
+## Run it locally
+
+Needs Node.js 20.9 or newer.
 
 ```bash
-node tools/serve.mjs
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build (about 350 static pages)
+npm run start      # serve the production build
+npm run lint
 ```
 
-Then open http://localhost:4173. For hosting, upload the `site/` folder to any static host that serves `/about` from `about.html` (the included `site/vercel.json` sets that up on Vercel).
+## Deploy on Vercel
 
-## Change content
+1. In Vercel, choose **Add New → Project** and import this GitHub repository.
+2. Leave the defaults: framework Next.js, build command `next build`. No environment variables are needed.
+3. Deploy. Every later push to `main` deploys again.
 
-| What | Where |
+To use your own domain, add it under **Project → Settings → Domains**, and update `url` in `content/site.json` so share links and previews use it.
+
+## Where the content lives
+
+| What | File |
 | --- | --- |
-| Artworks, artists, categories, exhibitions | `content/db.json` |
-| Name, phone, email, address, social links, logo | `content/site.json` |
-| Fixed wording (hero slides, About, footer…) | `copy` in `content/site.json` |
-| Hero, cover and About photos | `imageOverrides` in `content/site.json` |
-| Image files | `content/media/` |
+| Gallery name, contact details, social links, home slides, page cover images, About text | `content/site.json` |
+| Artworks, categories, artists, exhibitions, catalogues, press releases | `content/db.json` |
+| Full-size images | `public/media/gallerie/…` |
+| Smaller copies used in grids and cards | `public/media/thumbs/…` (same path, always `.jpg`) |
 
-To swap an image, replace the file under `content/media/` keeping its name, or point the entry in `db.json` / `site.json` at a new file. Then rebuild:
+Edit the JSON, then commit and push. Vercel rebuilds the site.
 
-```bash
-node tools/mirror.mjs --offline
+### Common edits
+
+- **Credit an artwork to an artist:** add the artist to `artists` in `db.json` (copy the `victor-kim` entry), then set `"artistName"` on each artwork to that artist's `displayName`, spelled exactly the same.
+- **Replace an image:** overwrite the file in `public/media/gallerie/` with one of the same name, then run `node tools/thumbs.mjs` (macOS) to refresh its thumbnail. A new name also needs its path updated in the JSON.
+- **Show a work on the home page:** set `"selected": true` on the artwork.
+- **Add an exhibition, catalogue or press release:** add an entry to the matching list in `db.json`. Empty lists show a "coming soon" message.
+
+## Forms
+
+There is no mail server. The contact and newsletter forms open the visitor's email app with the message already written, addressed to `email` in `site.json`. The "Inquire" and WhatsApp buttons open WhatsApp chats with the number in `whatsapp`. To receive form posts directly, connect a form service or add a route handler later.
+
+## Project layout
+
+```
+app/          pages (one folder per URL)
+components/   header, footer, hero slider, collection browser, cards, forms
+lib/data.ts   loads the JSON and has the lookup helpers
+content/      site.json and db.json
+public/media/ images
+tools/        import-content.mjs (re-imports from musegallerie.com), thumbs.mjs
 ```
 
-## Tools
-
-- `tools/import-content.mjs` — re-reads artworks and pages from musegallerie.com into `content/db.json` and `content/media/`. **It overwrites `content/db.json`**, so hand edits there are lost; `content/site.json` is never touched.
-- `tools/mirror.mjs` — builds `site/`. Without `--offline` it re-downloads the layout pages; with it, it uses `.cache/`.
-- `tools/content.mjs` — page generation and text replacement used by the build.
-- `tools/shim.js` — runs in the browser: local images, page navigation and the data layer (search, filters, paging) reading `site/_data/db.json`.
-- `tools/serve.mjs` — local preview server.
-
-## Known limits
-
-- The contact, inquiry and newsletter forms are not connected to anything; they show a "not connected yet" message.
-- Catalogue and Press Release pages are empty until entries are added to `content/db.json`.
-- Category, artwork, artist, exhibition and About pages render their main content in the browser, so that text is not in the page source.
-- The layout and front-end code come from the musegalleries.com build (footer credit: Upmotion Tech).
+`tools/import-content.mjs` downloads the products and images from musegallerie.com again. It **overwrites** `content/db.json`, so any hand edits there are lost. The earlier static-mirror version of this site is kept in git under the tag `static-mirror`.
