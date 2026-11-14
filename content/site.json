@@ -1,0 +1,75 @@
+{
+  "name": "Muse Gallerie",
+  "website": "www.musegallerie.com",
+  "email": "info@musegallerie.com",
+  "phone": "+968 7410 9322",
+  "address": "Near Bank Muscat Bousher, Muscat, Sultanate of Oman",
+  "city": "Muscat",
+  "country": "Oman",
+  "social": {
+    "instagram": "https://www.instagram.com/muse_gallerie/",
+    "facebook": "https://www.facebook.com/profile.php?id=61569466951444",
+    "twitter": "https://x.com/muse_gallerie",
+    "linkedin": "https://www.linkedin.com/company/muse-gallerie/about/"
+  },
+  "logo": "/media/gallerie/2025/11/MUSE.jpg",
+  "//copy": "Key = how a text on the reference pages STARTS, value = the full text to show instead.",
+  "copy": {
+    "A contemporary art destination in the heart of Lahore — bridging": "Inspiring Oman — an art gallery in Muscat, Sultanate of Oman.",
+    "A contemporary art destination in the heart of Lahore, bridging": "An art gallery in Muscat, Sultanate of Oman.",
+    "Est. 2021": "Inspiring Oman",
+    "Our Mission": "About Us",
+    "Muse Gallerie was founded with a singular vision, to cultivate": "Muse Gallerie participation in the Muscat Art Fair comes in collaboration with the Korean artist “Victor Kim” who lives in the Sultanate and has displayed his collections in some art galleries in Muscat.",
+    "At its core, Muse extends beyond": "Muse Gallerie participation in the Muscat Art Fair at the Oman International Exhibition Center is the beginning of the launch of Muse Gallery.",
+    "Visit our gallery in Gulberg, Lahore": "Visit our gallery in Muscat to see the collection up close. Whether you are a seasoned collector or discovering art for the first time — there is something here for you.",
+    "Located in the heart of Gulberg, Lahore": "Find us near Bank Muscat in Bousher, Muscat, Sultanate of Oman.",
+    "Discover over 1400 curated artworks": "Discover over 300 artworks across paintings, 3D art works and unique works.",
+    "Spring Exhibition · 2026": "Inspiring Oman",
+    "The Quite Archive": "Muse Gallerie",
+    "What do we carry with us long after a moment has passed?": "Oman’s best art gallery ever you seen before.",
+    "Gallery Originals · 2025": "Our Features",
+    "Depth in Every Stroke": "Unique Outdoor Artwork",
+    "Bold geometric abstraction meets intimate pastel portraiture.": "Art galleries and galleries are an essential part of the cultural fabric of any society. They are not just a place to display art, but a space for inspiration and cultural interaction.",
+    "500+ Works on Display": "300+ Works on Display",
+    "A Living Gallery": "Art Exhibitions",
+    "Seven art forms. Countless perspectives.": "Art exhibitions are not only for displaying works, but they are a platform for cultural and creative communication that contributes to enhancing art and society together.",
+    "Learn about Muse Gallerie — a contemporary art destination in Lahore": "About Muse Gallerie, an art gallery in Muscat, Sultanate of Oman.",
+    "Contemporary art gallery featuring paintings, calligraphy": "Muse Gallerie — Inspiring Oman. Paintings, 3D art works and unique works in Muscat, Sultanate of Oman.",
+    "Get in touch with Muse Gallerie. Visit our gallery in Gulberg": "Get in touch with Muse Gallerie in Muscat, Sultanate of Oman, by phone or email.",
+    "Browse our curated collection of over 5,000 artworks": "Browse the Muse Gallerie collection: paintings, 3D art works and unique works.",
+    "News and announcements from Muse Gallerie, Lahore": "News and announcements from Muse Gallerie.",
+    "Explore current, upcoming, and past exhibitions at Muse Gallerie, Lahore": "Explore current, upcoming, and past exhibitions at Muse Gallerie."
+  },
+  "//pageEdits": "Sections of the reference About page that described the other gallery (stats, values, history timeline) are removed.",
+  "pageEdits": {
+    "/about": {
+      "dropModules": [
+        44489,
+        51719,
+        33775
+      ]
+    }
+  },
+  "//imageOverrides": "Left = a photo slot of the layout, right = the file under content/ shown there. Replace the right-hand file or path to change it.",
+  "imageOverrides": {
+    "/media/muse/manual_uploads/ff24c202-1758-49ce-8f1f-49588e2a1fc7.webp": "/media/gallerie/2025/12/IMG_3300-1.jpg",
+    "/media/muse/manual_uploads/6ec3f1c1-6a66-43dc-8d7d-5c7bcb4a43db.webp": "/media/gallerie/2025/12/IMG_3305-1.jpg",
+    "/media/muse/manual_uploads/18c2fa45-3b1b-423d-a24d-a6d2c21b2ca3.jpg": "/media/gallerie/2025/12/IMG_3307-1.jpg",
+    "/media/muse/manual_uploads/5215e95f-fa59-4c41-8523-48a6eb10216d.jpg": "/media/gallerie/2025/12/IMG_3308-1.jpg",
+    "/media/muse/hero/tile-1-portrait.jpg": "/media/gallerie/2025/12/IMG_3309-1.jpg",
+    "/media/muse/hero/tile-2-portrait.jpg": "/media/gallerie/2025/12/IMG_3310-1.jpg",
+    "/media/muse/hero/tile-3-portrait.jpg": "/media/gallerie/2025/12/IMG_3311-1.jpg",
+    "/media/muse/hero/tile-4-portrait.jpg": "/media/gallerie/2025/12/IMG_3316-1.jpg",
+    "/media/muse/hero/tile-slide3-4-portrait.jpg": "/media/gallerie/2025/12/IMG_3317-1.jpg",
+    "/media/muse/hero/tile-6.jpg": "/media/gallerie/2025/12/IMG_3320-1.jpg",
+    "/media/muse/covers/aboutCover-v2.jpg": "/media/gallerie/2025/12/IMG_3300_MuseGallerieArts.jpg",
+    "/media/muse/covers/collectionCover-v2.jpg": "/media/gallerie/2025/12/IMG_3323-1.jpg",
+    "/media/muse/covers/exhibitionCover-v2.jpg": "/media/gallerie/2025/12/IMG_2014-copy.jpg",
+    "/images/covers/contact-cover.jpg": "/media/gallerie/2025/12/IMG_3305_MuseGallerieArts.jpg",
+    "/media/muse/about/our-mission.jpeg": "/media/gallerie/2025/11/Screenshot-2025-12-01-005324.png",
+    "/fav.png": "/media/gallerie/brand/icon.png",
+    "/fav.ico": "/media/gallerie/brand/icon.png",
+    "/favicon.ico": "/media/gallerie/brand/icon.png"
+  },
+  "mapQuery": "Bousher, Muscat, Oman"
+}
