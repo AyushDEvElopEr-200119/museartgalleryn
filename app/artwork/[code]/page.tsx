@@ -39,7 +39,8 @@ export default async function ArtworkPage({ params }: Props) {
     ["Medium", a.medium],
     ["Dimensions", a.dimensions],
     ["Year", a.yearCreated ? String(a.yearCreated) : null],
-    ["Availability", sold ? "Sold" : "Available"],
+    // "Portfolio" pieces (project and commission work) make no availability claim
+    ["Availability", sold ? "Sold" : a.status === "Available" ? "Available" : null],
     ["Price", !sold ? a.price : null],
   ].filter(([, v]) => v) as [string, string][];
 

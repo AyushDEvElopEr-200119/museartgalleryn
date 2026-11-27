@@ -9303,6 +9303,11 @@
       "yearCreated": null,
       "images": [
         {
+          "url": "/media/gallerie/selected-works/uw-007-view-2.jpg",
+          "key": null,
+          "alt": ""
+        },
+        {
           "url": "/media/gallerie/works3/art_work_73.jpg",
           "key": null,
           "alt": ""
@@ -9330,7 +9335,17 @@
       "yearCreated": null,
       "images": [
         {
+          "url": "/media/gallerie/selected-works/uw-008-view-2.jpg",
+          "key": null,
+          "alt": ""
+        },
+        {
           "url": "/media/gallerie/works3/art_work_63.jpg",
+          "key": null,
+          "alt": ""
+        },
+        {
+          "url": "/media/gallerie/selected-works/uw-008-view-3.jpg",
           "key": null,
           "alt": ""
         }
@@ -9411,6 +9426,11 @@
       "yearCreated": null,
       "images": [
         {
+          "url": "/media/gallerie/selected-works/uw-011-view-2.jpg",
+          "key": null,
+          "alt": ""
+        },
+        {
           "url": "/media/gallerie/works3/art_work_61.jpg",
           "key": null,
           "alt": ""
@@ -9437,6 +9457,11 @@
       "dimensions": null,
       "yearCreated": null,
       "images": [
+        {
+          "url": "/media/gallerie/selected-works/uw-012-view-2.jpg",
+          "key": null,
+          "alt": ""
+        },
         {
           "url": "/media/gallerie/works3/art_work_58.jpg",
           "key": null,
@@ -9654,7 +9679,17 @@
       "yearCreated": null,
       "images": [
         {
+          "url": "/media/gallerie/selected-works/uw-020-view-2.jpg",
+          "key": null,
+          "alt": ""
+        },
+        {
           "url": "/media/gallerie/works3/art_work_43.jpg",
+          "key": null,
+          "alt": ""
+        },
+        {
+          "url": "/media/gallerie/selected-works/uw-020-view-3.jpg",
           "key": null,
           "alt": ""
         }
@@ -9924,7 +9959,17 @@
       "yearCreated": null,
       "images": [
         {
+          "url": "/media/gallerie/selected-works/uw-030-view-2.jpg",
+          "key": null,
+          "alt": ""
+        },
+        {
           "url": "/media/gallerie/works3/art_work_48.jpg",
+          "key": null,
+          "alt": ""
+        },
+        {
+          "url": "/media/gallerie/selected-works/uw-030-view-3.jpg",
           "key": null,
           "alt": ""
         }
@@ -9978,7 +10023,17 @@
       "yearCreated": null,
       "images": [
         {
+          "url": "/media/gallerie/selected-works/uw-032-view-2.jpg",
+          "key": null,
+          "alt": ""
+        },
+        {
           "url": "/media/gallerie/works3/art_work_25.jpg",
+          "key": null,
+          "alt": ""
+        },
+        {
+          "url": "/media/gallerie/selected-works/uw-032-view-3.jpg",
           "key": null,
           "alt": ""
         }
@@ -9992,6 +10047,772 @@
       "description": null,
       "selected": false,
       "source": "https://musegallerie.com/wp-content/uploads/works3/art_work_25.jpg"
+    },
+    {
+      "id": "1024",
+      "code": "ART220",
+      "sku": "ART220",
+      "title": "Castle Harbour with Sailing Boats",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art220.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art220.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1025",
+      "code": "ART221",
+      "sku": "ART221",
+      "title": "Seated Portrait with City View",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art221.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art221.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1026",
+      "code": "ART222",
+      "sku": "ART222",
+      "title": "Portrait in Gold Uniform",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art222.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art222.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1027",
+      "code": "ART223",
+      "sku": "ART223",
+      "title": "Portrait with Flower Garden",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art223.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art223.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1028",
+      "code": "ART224",
+      "sku": "ART224",
+      "title": "Seated Portrait in a Garden",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art224.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art224.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1029",
+      "code": "ART225",
+      "sku": "ART225",
+      "title": "Portrait in a Dark Suit",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art225.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art225.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1030",
+      "code": "ART226",
+      "sku": "ART226",
+      "title": "Seated Portrait in a Blue Robe",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art226.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art226.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1031",
+      "code": "ART227",
+      "sku": "ART227",
+      "title": "Elderly Man in a Headscarf",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art227.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art227.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1032",
+      "code": "ART228",
+      "sku": "ART228",
+      "title": "Camel with Tassels",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art228.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art228.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1033",
+      "code": "ART229",
+      "sku": "ART229",
+      "title": "Boats off a Rocky Island",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art229.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art229.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1034",
+      "code": "ART230",
+      "sku": "ART230",
+      "title": "Fort on the Rocks",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art230.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art230.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1035",
+      "code": "ART231",
+      "sku": "ART231",
+      "title": "Rocky Bay with Rowing Boat",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art231.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art231.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1036",
+      "code": "ART232",
+      "sku": "ART232",
+      "title": "Cliff Tower and Calm Water",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art232.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art232.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1037",
+      "code": "ART233",
+      "sku": "ART233",
+      "title": "Camel Race",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art233.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art233.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1038",
+      "code": "ART234",
+      "sku": "ART234",
+      "title": "Oryx Standing",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art234.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art234.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1039",
+      "code": "ART235",
+      "sku": "ART235",
+      "title": "Cheetah",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art235.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art235.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1040",
+      "code": "ART236",
+      "sku": "ART236",
+      "title": "Leopard Resting",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art236.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art236.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1041",
+      "code": "ART237",
+      "sku": "ART237",
+      "title": "Market Gathering with Camels",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art237.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art237.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1042",
+      "code": "ART238",
+      "sku": "ART238",
+      "title": "White Horse with Tassels",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art238.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art238.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1043",
+      "code": "ART239",
+      "sku": "ART239",
+      "title": "Chestnut Horse in a Stable",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art239.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art239.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1044",
+      "code": "ART240",
+      "sku": "ART240",
+      "title": "Full-length Portrait with Harbour View",
+      "artistName": "",
+      "category": "paintings",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/art240.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/art240.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1045",
+      "code": "UW-033",
+      "sku": "UW-033",
+      "title": "Rock-themed Restaurant Interior",
+      "artistName": "",
+      "category": "unique-works",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/uw-033-view-2.jpg",
+          "key": null,
+          "alt": ""
+        },
+        {
+          "url": "/media/gallerie/selected-works/uw-033.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/uw-033.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1046",
+      "code": "UW-034",
+      "sku": "UW-034",
+      "title": "Rock-edged Lagoon Pool",
+      "artistName": "",
+      "category": "unique-works",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/uw-034.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/uw-034.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1047",
+      "code": "UW-035",
+      "sku": "UW-035",
+      "title": "Coastal Wall Mural in Progress",
+      "artistName": "",
+      "category": "unique-works",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/uw-035.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/uw-035.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1048",
+      "code": "UW-036",
+      "sku": "UW-036",
+      "title": "Arched Doorway Mural",
+      "artistName": "",
+      "category": "unique-works",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/uw-036-view-2.jpg",
+          "key": null,
+          "alt": ""
+        },
+        {
+          "url": "/media/gallerie/selected-works/uw-036.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/uw-036.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1049",
+      "code": "UW-037",
+      "sku": "UW-037",
+      "title": "Arched Mural with Donkey",
+      "artistName": "",
+      "category": "unique-works",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/uw-037.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/uw-037.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1050",
+      "code": "UW-038",
+      "sku": "UW-038",
+      "title": "Courtyard Scene Mural",
+      "artistName": "",
+      "category": "unique-works",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/uw-038.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/uw-038.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
+    },
+    {
+      "id": "1051",
+      "code": "UW-039",
+      "sku": "UW-039",
+      "title": "Gathering Scene Mural",
+      "artistName": "",
+      "category": "unique-works",
+      "medium": null,
+      "dimensions": null,
+      "yearCreated": null,
+      "images": [
+        {
+          "url": "/media/gallerie/selected-works/uw-039.jpg",
+          "key": null,
+          "alt": ""
+        }
+      ],
+      "image": "/media/gallerie/selected-works/uw-039.jpg",
+      "price": null,
+      "priceAmount": null,
+      "currency": null,
+      "pricePublicDisplay": false,
+      "status": "Portfolio",
+      "description": null,
+      "selected": false,
+      "source": null
     }
   ],
   "exhibitions": [
