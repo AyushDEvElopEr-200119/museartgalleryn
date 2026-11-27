@@ -22,6 +22,7 @@
     {
       "eyebrow": "Inspiring Oman",
       "title": "Muse Gallerie",
+      "label": "Featured Arts",
       "text": "Oman’s best art gallery ever you seen before.",
       "cta": {
         "label": "View Collection",
@@ -35,6 +36,7 @@
     {
       "eyebrow": "Our Features",
       "title": "Unique Outdoor Artwork",
+      "label": "Featured Arts",
       "text": "Art galleries are an essential part of the cultural fabric of any society. They are not just a place to display art, but a space for inspiration and cultural interaction.",
       "cta": {
         "label": "Explore Unique Works",
@@ -48,6 +50,7 @@
     {
       "eyebrow": "300+ Works on Display",
       "title": "Art Exhibitions",
+      "label": "The Collection",
       "text": "Art exhibitions are not only for displaying works, but a platform for cultural and creative communication that enhances art and society together.",
       "cta": {
         "label": "View All Works",

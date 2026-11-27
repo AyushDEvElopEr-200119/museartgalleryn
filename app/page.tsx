@@ -1,6 +1,6 @@
 import Link from "next/link";
 import HeroSlider from "@/components/HeroSlider";
-import Reveal from "@/components/Reveal";
+import HomeMotion from "@/components/HomeMotion";
 import { ContactForm } from "@/components/Forms";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "@/components/icons";
 import { SectionHeading } from "@/components/ui";
@@ -25,13 +25,15 @@ export default function HomePage() {
 
   return (
     <>
-      <HeroSlider slides={site.hero} />
+      <HeroSlider slides={site.hero} logo={site.logo} />
 
       {/* Categories */}
-      <Reveal className="bg-background px-6 py-24 md:px-12 md:py-32">
+      <HomeMotion variant="categories" className="bg-background px-6 py-24 md:px-12 md:py-32">
         <div className="mx-auto max-w-7xl">
-          <SectionHeading eyebrow="The Collection" title="Explore Our Categories" link={{ href: "/collection" }} />
-          <div className="grid gap-4 md:grid-cols-[1.4fr_1fr] md:gap-6">
+          <div data-anim="heading">
+            <SectionHeading animate={false} eyebrow="The Collection" title="Explore Our Categories" link={{ href: "/collection" }} />
+          </div>
+          <div data-anim="grid" className="grid gap-4 md:grid-cols-[1.4fr_1fr] md:gap-6">
             {bigCat && <CategoryTile c={bigCat} big />}
             <div className="grid gap-4 md:gap-6">
               {otherCats.map((c) => (
@@ -40,18 +42,19 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      </Reveal>
+      </HomeMotion>
 
       {/* Selected works */}
-      <Reveal className="bg-surface py-16 md:py-24">
+      <HomeMotion variant="works" className="bg-surface py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-6 md:px-12">
-          <SectionHeading eyebrow="Gallery" title="Selected Works" link={{ href: "/collection/paintings" }} />
+          <div data-anim="heading">
+            <SectionHeading animate={false} eyebrow="Gallery" title="Selected Works" link={{ href: "/collection/paintings" }} />
+          </div>
         </div>
         <div className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 md:px-[max(3rem,calc((100vw-80rem)/2+3rem))]">
           {works.map((a) => (
             <Link
               key={a.code}
-              data-reveal="right"
               href={`/artwork/${a.code}`}
               className="group w-[62vw] shrink-0 snap-start sm:w-[260px]"
             >
@@ -68,16 +71,18 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
-      </Reveal>
+      </HomeMotion>
 
       {/* Featured artists */}
       {featured.length > 0 && (
-        <Reveal className="bg-background py-24 md:py-32">
+        <HomeMotion variant="artists" className="bg-background py-24 md:py-32">
           <div className="mx-auto max-w-7xl px-6 md:px-12">
-            <SectionHeading eyebrow="Our Artists" title="Featured Artists" link={{ href: "/artist" }} />
-            <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+            <div data-anim="heading">
+              <SectionHeading animate={false} eyebrow="Our Artists" title="Featured Artists" link={{ href: "/artist" }} />
+            </div>
+            <div data-anim="grid" className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
               {featured.map((a) => (
-                <Link key={a.slug} data-reveal href={`/artist/${a.slug}`} className="group">
+                <Link key={a.slug} data-anim="card" href={`/artist/${a.slug}`} className="group">
                   <div className="relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-xl bg-surface-alt">
                     {a.photoUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -93,26 +98,28 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-        </Reveal>
+        </HomeMotion>
       )}
 
       {/* Exhibitions */}
       {exhibitions.length > 0 && (
-        <Reveal className="bg-surface px-6 py-24 md:px-12 md:py-32">
+        <HomeMotion variant="exhibitions" className="bg-surface px-6 py-24 md:px-12 md:py-32">
           <div className="mx-auto max-w-7xl">
-            <SectionHeading eyebrow="Exhibitions" title="Previous & Current" link={{ href: "/exhibition" }} />
+            <div data-anim="heading">
+              <SectionHeading animate={false} eyebrow="Exhibitions" title="Previous & Current" link={{ href: "/exhibition" }} />
+            </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {exhibitions.slice(0, 3).map((e) => (
-                <Link key={e.slug} data-reveal href={`/exhibition/${e.slug}`} className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-ink">
+                <Link key={e.slug} data-anim="card" href={`/exhibition/${e.slug}`} className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-ink">
                   {e.coverImageUrl && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={e.coverImageUrl} alt={e.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6">
-                    <p className="text-[10px] uppercase tracking-[0.25em] text-white/60">{exhibitionDates(e)}</p>
-                    <h3 className="mt-2 text-2xl font-light text-white">{e.title}</h3>
-                    <span className="mt-4 flex items-center justify-center gap-2 rounded-full bg-white/10 py-2.5 text-xs text-white backdrop-blur-md transition-colors group-hover:bg-white group-hover:text-ink">
+                    <p data-anim="text" className="text-[10px] uppercase tracking-[0.25em] text-white/60">{exhibitionDates(e)}</p>
+                    <h3 data-anim="text" className="mt-2 text-2xl font-light text-white">{e.title}</h3>
+                    <span data-anim="text" className="mt-4 flex items-center justify-center gap-2 rounded-full bg-white/10 py-2.5 text-xs text-white backdrop-blur-md transition-colors group-hover:bg-white group-hover:text-ink">
                       View Exhibition <ArrowRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
@@ -120,23 +127,23 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-        </Reveal>
+        </HomeMotion>
       )}
 
       {/* Contact */}
-      <Reveal className="bg-surface px-6 pb-20 md:px-12 md:pb-28">
+      <HomeMotion variant="contact" className="bg-surface px-6 pb-20 md:px-12 md:pb-28">
         <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-center">
-          <div>
-            <span data-reveal className="text-xs uppercase tracking-[0.3em] text-accent">
+          <div data-anim="left">
+            <span className="text-xs uppercase tracking-[0.3em] text-accent">
               Get in Touch
             </span>
-            <h2 data-reveal className="mt-3 text-3xl font-light text-foreground md:text-5xl">
+            <h2 className="mt-3 text-3xl font-light text-foreground md:text-5xl">
               Begin Your Art Journey
             </h2>
-            <p data-reveal className="mt-5 max-w-md text-sm leading-relaxed text-text-secondary md:text-base">
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-text-secondary md:text-base">
               Whether you are looking to acquire a piece, learn about an artist, or visit our gallery — we would love to hear from you.
             </p>
-            <ul data-reveal className="mt-8 space-y-4 text-sm text-text-secondary">
+            <ul className="mt-8 space-y-4 text-sm text-text-secondary">
               <li>
                 <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="flex items-center gap-3 hover:text-accent">
                   <IconDot>
@@ -161,7 +168,6 @@ export default function HomePage() {
               </li>
             </ul>
             <a
-              data-reveal
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
@@ -170,13 +176,13 @@ export default function HomePage() {
               <MessageCircle className="h-4 w-4" /> Chat on WhatsApp <ArrowRight className="h-3.5 w-3.5" />
             </a>
           </div>
-          <div data-reveal="right" className="rounded-2xl bg-background p-6 shadow-sm md:p-8">
+          <div data-anim="right" className="rounded-2xl bg-background p-6 shadow-sm md:p-8">
             <h3 className="text-base font-medium text-foreground">Send a Message</h3>
             <p className="mb-6 mt-1 text-xs text-text-muted">We reply within 24 hours</p>
             <ContactForm email={site.email} compact />
           </div>
         </div>
-      </Reveal>
+      </HomeMotion>
     </>
   );
 }
@@ -189,7 +195,7 @@ function CategoryTile({ c, big = false }: { c: (typeof categories)[number]; big?
   const count = worksInCategory(c.id).length;
   return (
     <Link
-      data-reveal
+      data-anim="card"
       href={`/collection/${c.slug}`}
       className={`group relative block overflow-hidden rounded-2xl bg-ink ${big ? "aspect-[4/3] md:aspect-auto md:min-h-[520px]" : "aspect-[16/9] md:aspect-auto md:min-h-[247px]"}`}
     >
