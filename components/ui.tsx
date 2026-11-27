@@ -4,20 +4,22 @@ import type { ArtworkSummary } from "@/lib/data";
 import { ArrowRight, ArrowUpRight } from "./icons";
 import PageHeroMotion from "./PageHeroMotion";
 
-export function SectionHeading({ eyebrow, title, link, light = false }: { eyebrow: string; title: string; link?: { href: string; label?: string }; light?: boolean }) {
+export function SectionHeading({ eyebrow, title, link, light = false, animate = true }: { eyebrow: string; title: string; link?: { href: string; label?: string }; light?: boolean; animate?: boolean }) {
+  // `animate={false}` leaves the entrance to the surrounding section.
+  const reveal = animate ? { "data-reveal": true } : {};
   return (
     <div className="mb-10 flex items-end justify-between gap-6 md:mb-14">
       <div>
-        <span data-reveal className={`block text-xs uppercase tracking-[0.3em] ${light ? "text-white/50" : "text-text-muted"}`}>
+        <span {...reveal} className={`block text-xs uppercase tracking-[0.3em] ${light ? "text-white/50" : "text-text-muted"}`}>
           {eyebrow}
         </span>
-        <h2 data-reveal className={`mt-3 text-3xl font-light md:text-5xl ${light ? "text-white" : "text-foreground"}`}>
+        <h2 {...reveal} className={`mt-3 text-3xl font-light md:text-5xl ${light ? "text-white" : "text-foreground"}`}>
           {title}
         </h2>
       </div>
       {link && (
         <Link
-          data-reveal
+          {...reveal}
           href={link.href}
           className="group hidden shrink-0 items-center gap-2 rounded-full border border-border bg-background px-5 py-2.5 text-xs text-foreground transition-colors hover:border-accent hover:text-accent sm:inline-flex"
         >

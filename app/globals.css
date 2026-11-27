@@ -59,6 +59,16 @@ body {
   }
 }
 
+/* Mobile hero progress bar (components/hero/MobileHero.tsx). */
+@keyframes hero-progress {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }
