@@ -13,7 +13,7 @@ export default function CollectionPage() {
   const stats = [
     { value: `${Math.floor(artworks.length / 10) * 10}+`, label: "Artworks" },
     { value: String(artists.length), label: artists.length === 1 ? "Artist" : "Artists" },
-    { value: String(categories.length), label: "Art Forms" },
+    { value: String(categories.length), label: "Sections" },
   ];
   return (
     <>

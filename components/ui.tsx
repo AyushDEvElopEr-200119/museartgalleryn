@@ -61,13 +61,14 @@ export function PageHero({ image, eyebrow, title, text, children, tall = false }
   );
 }
 
-export function ArtworkCard({ a, priority = false }: { a: ArtworkSummary; priority?: boolean }) {
+/** `whole` shows the entire image instead of filling the frame. */
+export function ArtworkCard({ a, priority = false, whole = false }: { a: ArtworkSummary; priority?: boolean; whole?: boolean }) {
   const sold = a.status === "Sold";
   return (
     <Link href={`/artwork/${a.code}`} className="group block overflow-hidden rounded-xl border border-border bg-background transition-all duration-300 hover:-translate-y-1 hover:border-border-hover hover:shadow-xl">
       <div className="relative aspect-[4/5] overflow-hidden bg-surface-alt">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={a.image} alt={a.title} loading={priority ? "eager" : "lazy"} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <img src={a.image} alt={a.title} loading={priority ? "eager" : "lazy"} className={`h-full w-full ${whole ? "object-contain" : "object-cover"} transition-transform duration-700 group-hover:scale-105`} />
         {sold && <span className="absolute left-3 top-3 rounded-full bg-ink/80 px-3 py-1 text-[10px] uppercase tracking-wider text-white">Sold</span>}
         <span className="absolute bottom-3 right-3 flex h-9 w-9 translate-y-2 items-center justify-center rounded-full bg-white/90 text-ink opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
           <ArrowUpRight className="h-4 w-4" />

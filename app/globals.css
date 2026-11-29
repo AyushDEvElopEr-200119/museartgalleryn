@@ -12,6 +12,10 @@
   --text-secondary: #5c5650;
   --text-muted: #9c958d;
   --ink: #1a1714;
+  /* navigation colours, taken from the logo */
+  --gold: #c8b570;
+  --gold-light: #fcc67c;
+  --nav: #f1ece4;
 }
 
 @theme inline {
@@ -26,6 +30,9 @@
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
   --color-ink: var(--ink);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-nav: var(--nav);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

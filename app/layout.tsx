@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.name, template: `%s | ${site.name}` },
   description: site.description,
-  icons: { icon: "/media/gallerie/brand/icon.png" },
+  icons: { icon: "/media/gallerie/brand/icon.png", apple: "/media/gallerie/brand/apple-icon.png" },
   openGraph: { siteName: site.name, type: "website", images: [site.hero[0].images[0]] },
 };
 
