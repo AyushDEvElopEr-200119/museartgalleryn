@@ -1,7 +1,7 @@
 {
   "name": "Muse Gallerie",
   "tagline": "Inspiring Oman",
-  "description": "Muse Gallerie — Inspiring Oman. Paintings, 3D art works and unique works in Muscat, Sultanate of Oman.",
+  "description": "Muse Gallerie — Inspiring Oman. Realistic paintings, portraits and hotel art projects in Muscat, Sultanate of Oman.",
   "url": "https://www.musegallerie.com",
   "email": "info@musegallerie.com",
   "phone": "+968 7410 9322",
@@ -16,17 +16,17 @@
     "twitter": "https://x.com/muse_gallerie",
     "linkedin": "https://www.linkedin.com/company/muse-gallerie/about/"
   },
-  "logo": "/media/gallerie/2025/11/MUSE.jpg",
+  "logo": "/media/gallerie/brand/logo-black.png",
   "footerText": "Inspiring Oman — an art gallery in Muscat, Sultanate of Oman.",
   "hero": [
     {
       "eyebrow": "Inspiring Oman",
-      "title": "Muse Gallerie",
-      "label": "Featured Arts",
-      "text": "Oman’s best art gallery ever you seen before.",
+      "title": "Realistic Paintings",
+      "label": "Muse Gallerie",
+      "text": "Original paintings of Oman’s harbours, forts, people and wildlife.",
       "cta": {
-        "label": "View Collection",
-        "href": "/collection"
+        "label": "View Realistic Paintings",
+        "href": "/collection/realistic-paintings"
       },
       "images": [
         "/media/gallerie/2025/12/IMG_3300-1.jpg",
@@ -34,34 +34,38 @@
       ]
     },
     {
-      "eyebrow": "Our Features",
-      "title": "Unique Outdoor Artwork",
-      "label": "Featured Arts",
-      "text": "Art galleries are an essential part of the cultural fabric of any society. They are not just a place to display art, but a space for inspiration and cultural interaction.",
+      "eyebrow": "Commissioned Art",
+      "title": "Portraits",
+      "label": "Portrait Studio",
+      "text": "Formal portraits and large group compositions, painted by hand.",
       "cta": {
-        "label": "Explore Unique Works",
-        "href": "/collection/unique-works"
+        "label": "View Portraits",
+        "href": "/collection/portraits"
       },
       "images": [
-        "/media/gallerie/2025/12/IMG_3308-1.jpg",
-        "/media/gallerie/2025/12/IMG_3307-1.jpg"
+        "/media/gallerie/selected-works/art240.jpg",
+        "/media/gallerie/selected-works/art241.jpg"
+      ],
+      "aspects": [
+        0.7525,
+        1.3272
       ]
     },
     {
-      "eyebrow": "300+ Works on Display",
-      "title": "Art Exhibitions",
-      "label": "The Collection",
-      "text": "Art exhibitions are not only for displaying works, but a platform for cultural and creative communication that enhances art and society together.",
+      "eyebrow": "For Hotels",
+      "title": "Hotel Projects",
+      "label": "Our Projects",
+      "text": "Murals, painted interiors and poolside features from hotel projects.",
       "cta": {
-        "label": "View All Works",
-        "href": "/collection"
+        "label": "View Hotel Projects",
+        "href": "/collection/hotel-projects"
       },
       "images": [
-        "/media/gallerie/2025/12/IMG_3309-1.jpg",
-        "/media/gallerie/2025/12/IMG_3310-1.jpg",
-        "/media/gallerie/2025/12/IMG_3311-1.jpg",
-        "/media/gallerie/2025/12/IMG_3316-1.jpg",
-        "/media/gallerie/2025/12/IMG_3317-1.jpg"
+        "/media/gallerie/works3/art_work_58.jpg",
+        "/media/gallerie/selected-works/uw-036.jpg",
+        "/media/gallerie/works3/art_work_43.jpg",
+        "/media/gallerie/works3/art_work_63.jpg",
+        "/media/gallerie/works3/art_work_48.jpg"
       ]
     }
   ],

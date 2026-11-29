@@ -165,7 +165,8 @@ export default function CollectionBrowser({ artworks, categories, title }: { art
                 ))}
               </select>
             </label>
-            <label>
+            {/* portfolio sections have nothing that is "available" or "sold" to filter by */}
+            <label className={inCategory.some((a) => a.status !== "Portfolio") ? "" : "hidden"}>
               <span className="mb-1 block text-[10px] uppercase tracking-wider text-text-muted">Availability</span>
               <select value={availability} onChange={(e) => setAvailability(e.target.value)} className={select}>
                 <option value="">All</option>

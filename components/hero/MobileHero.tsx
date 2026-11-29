@@ -7,7 +7,8 @@ import type { Slide } from "./types";
 
 /** One artwork at a time, crossfading, with a progress bar per image. */
 export default function MobileHero({ slides }: { slides: Slide[] }) {
-  const frames = slides.flatMap((slide) => slide.images.map((src) => ({ src, slide })));
+  // a wide image with a known shape is shown whole, so a group portrait isn't cut off
+  const frames = slides.flatMap((slide) => slide.images.map((src, j) => ({ src, slide, whole: (slide.aspects?.[j] ?? 0) > 1 })));
   const [{ index, run }, setFrame] = useState({ index: 0, run: 0 });
   const [captionShown, setCaptionShown] = useState(true);
   const pending = useRef<number | null>(null);
@@ -54,7 +55,7 @@ export default function MobileHero({ slides }: { slides: Slide[] }) {
           src={f.src}
           alt=""
           loading="lazy"
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out ${i === index ? "z-[1] opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 h-full w-full ${f.whole ? "object-contain" : "object-cover"} transition-opacity duration-700 ease-in-out ${i === index ? "z-[1] opacity-100" : "opacity-0"}`}
         />
       ))}
       <div className="absolute inset-0 z-[2] bg-gradient-to-t from-black/85 via-black/40 to-black/15" />

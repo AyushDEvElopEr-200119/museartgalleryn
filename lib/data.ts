@@ -35,7 +35,16 @@ export type Artist = {
   country: string | null;
 };
 
-export type Category = { id: string; slug: string; name: string; description: string; image: string };
+export type Category = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  image: string;
+  /** One of the gallery's three main lines of business. */
+  primary?: boolean;
+  enquiry?: { title: string; text: string; button: string };
+};
 
 export type Exhibition = {
   id: string;
@@ -58,6 +67,8 @@ export type Site = typeof siteJson;
 
 export const site: Site = siteJson;
 export const categories = db.categories as Category[];
+export const primaryCategories = categories.filter((c) => c.primary);
+export const otherCategories = categories.filter((c) => !c.primary);
 export const artists = db.artists as Artist[];
 export const artworks = db.artworks as unknown as Artwork[];
 export const exhibitions = db.exhibitions as unknown as Exhibition[];
@@ -109,12 +120,24 @@ export const summarize = (a: Artwork): ArtworkSummary => ({
   image: thumb(artworkImage(a)),
 });
 
+const link = (c: Category) => ({ label: c.name, href: `/collection/${c.slug}` });
+
+// The three main sections sit directly in the bar; everything else is under "More".
 export const NAV = [
   { label: "Home", href: "/" },
-  { label: "Artist", href: "/artist" },
-  { label: "Collection", href: "/collection", submenu: [{ label: "View All", href: "/collection" }, ...categories.map((c) => ({ label: c.name, href: `/collection/${c.slug}` }))] },
-  { label: "Exhibition", href: "/exhibition" },
-  { label: "Flash & Media", href: "/catalogue", submenu: [{ label: "Catalogue", href: "/catalogue" }, { label: "Press Release", href: "/press-release" }] },
+  ...primaryCategories.map(link),
+  {
+    label: "More",
+    href: "/collection",
+    submenu: [
+      { label: "All Artworks", href: "/collection" },
+      ...otherCategories.map(link),
+      { label: "Artist", href: "/artist" },
+      { label: "Exhibitions", href: "/exhibition" },
+      { label: "Catalogue", href: "/catalogue" },
+      { label: "Press Release", href: "/press-release" },
+    ],
+  },
   { label: "About", href: "/about" },
   { label: "Contact Us", href: "/contact" },
 ];

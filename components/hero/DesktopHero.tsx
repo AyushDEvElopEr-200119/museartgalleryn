@@ -52,7 +52,7 @@ export default function DesktopHero({ slides, logo }: { slides: Slide[]; logo: s
         // Park every card: the current slide at rest, the rest below the frame.
         const layout = () => {
           slides.forEach((_, i) => {
-            rest[i] = restPositions(slides, i, cards[i][0]?.offsetWidth ?? 0);
+            rest[i] = restPositions(slides, i, cards[i][0]?.offsetWidth ?? 0, cards[i][0]?.parentElement?.clientHeight ?? 0);
             const on = i === current.current;
             cards[i].forEach((card, j) =>
               gsap.set(card, { force3D: true, ...rest[i][j], xPercent: 0, yPercent: on ? 0 : 200, scale: on ? 1 : 0.6, opacity: on ? 1 : 0, rotation: 0 }),
@@ -280,7 +280,7 @@ export default function DesktopHero({ slides, logo }: { slides: Slide[]; logo: s
     <section
       ref={root}
       aria-roledescription="carousel"
-      className="relative mx-auto h-[calc(100vh-5rem)] max-w-[2500px] cursor-none select-none overflow-hidden bg-[#111]"
+      className="relative mx-auto h-[calc(100vh-7rem-1px)] max-w-[2500px] cursor-none select-none overflow-hidden bg-[#111]"
       onClick={(e) => {
         if (!(e.target as HTMLElement).closest("a, button")) router.push(slides[current.current].cta.href);
       }}
@@ -304,10 +304,10 @@ export default function DesktopHero({ slides, logo }: { slides: Slide[]; logo: s
       {/* loader, hidden without JavaScript so the page stays readable */}
       <div
         aria-hidden
-        className={`absolute inset-0 z-[60] hidden items-center justify-center bg-[#f0ebe4] transition-opacity duration-700 [.js_&]:flex ${ready ? "pointer-events-none opacity-0" : "opacity-100"}`}
+        className={`absolute inset-0 z-[60] hidden items-center justify-center bg-black transition-opacity duration-700 [.js_&]:flex ${ready ? "pointer-events-none opacity-0" : "opacity-100"}`}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logo} alt="" className="w-40 animate-pulse mix-blend-multiply" />
+        <img src={logo} alt="" className="w-40 animate-pulse" />
       </div>
 
       {slides.map((_, i) => {
@@ -325,21 +325,24 @@ export default function DesktopHero({ slides, logo }: { slides: Slide[]; logo: s
         );
       })}
 
-      {slides.map((s, i) =>
-        s.images.map((src, j) => (
-          <div
-            key={`${i}-${src}`}
-            data-card={i}
-            className={`absolute inset-0 z-[1] m-auto overflow-hidden shadow-2xl ${isStrip(s) ? "rounded-xl" : "rounded-2xl"} ${i === 0 ? "" : "opacity-0"}`}
-            style={cardStyle(slides, i, j)}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt="" loading="lazy" draggable={false} className="h-full w-full object-cover" />
-          </div>
-        )),
-      )}
+      {/* The stage stops above the caption, so resting cards never sit behind the text. */}
+      <div className="absolute inset-x-0 bottom-44 top-0 z-[1] [container-type:size] [@media(max-height:480px)]:bottom-28">
+        {slides.map((s, i) =>
+          s.images.map((src, j) => (
+            <div
+              key={`${i}-${src}`}
+              data-card={i}
+              className={`absolute inset-0 m-auto overflow-hidden shadow-2xl ${isStrip(s) ? "rounded-xl" : "rounded-2xl"} ${i === 0 ? "" : "opacity-0"}`}
+              style={cardStyle(slides, i, j)}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src} alt="" loading="lazy" draggable={false} className="h-full w-full object-cover" />
+            </div>
+          )),
+        )}
+      </div>
 
-      <div aria-hidden className="absolute bottom-32 left-12 z-30 origin-bottom-left -rotate-90">
+      <div aria-hidden className="absolute bottom-10 left-12 z-30 origin-bottom-left -rotate-90">
         <span className="text-[10px] font-medium uppercase tracking-[0.35em] text-[#c8c2bc]">Welcome</span>
       </div>
 
@@ -379,11 +382,11 @@ export default function DesktopHero({ slides, logo }: { slides: Slide[]; logo: s
             key={i}
             data-caption
             aria-hidden={i !== active}
-            className={`pointer-events-none absolute bottom-12 left-12 right-[30%] z-30 ${i === 0 ? "" : "opacity-0"}`}
+            className={`pointer-events-none absolute bottom-8 left-24 right-24 z-30 ${i === 0 ? "" : "opacity-0"}`}
           >
             <span className="text-[11px] uppercase tracking-[0.2em] text-accent">{s.eyebrow}</span>
             <Heading className="mt-2 text-3xl font-semibold tracking-wide text-white">{s.title}</Heading>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-[#e8e2dc]">{s.text}</p>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#e8e2dc] [@media(max-height:480px)]:hidden">{s.text}</p>
             <Link
               href={s.cta.href}
               tabIndex={i === active ? 0 : -1}
@@ -396,7 +399,7 @@ export default function DesktopHero({ slides, logo }: { slides: Slide[]; logo: s
       })}
 
       {slides.map((s, i) => (
-        <div key={i} data-label aria-hidden className={`absolute bottom-32 right-12 z-30 ${i === 0 ? "" : "opacity-0"}`}>
+        <div key={i} data-label aria-hidden className={`absolute bottom-10 right-12 z-30 ${i === 0 ? "" : "opacity-0"}`}>
           {/* rotated on the child so GSAP's y tween on the wrapper stays vertical */}
           <span className="block origin-bottom-right rotate-90 whitespace-nowrap text-[10px] tracking-[0.2em] text-[#e8e2dc]">{s.label}</span>
         </div>

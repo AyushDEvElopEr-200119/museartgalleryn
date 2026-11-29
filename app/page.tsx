@@ -1,46 +1,53 @@
 import Link from "next/link";
 import HeroSlider from "@/components/HeroSlider";
 import HomeMotion from "@/components/HomeMotion";
+import { EnquiryButtons } from "@/components/Enquiry";
 import { ContactForm } from "@/components/Forms";
-import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "@/components/icons";
+import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "@/components/icons";
 import { SectionHeading } from "@/components/ui";
 import {
   artistName,
   artists,
   artworkImage,
-  categories,
   exhibitionDates,
   exhibitions,
+  otherCategories,
+  primaryCategories,
   selectedWorks,
   site,
   thumb,
   whatsappLink,
   worksInCategory,
+  type Category,
 } from "@/lib/data";
 
 export default function HomePage() {
   const works = selectedWorks();
   const featured = artists.filter((a) => a.featured).slice(0, 8);
-  const [bigCat, ...otherCats] = categories;
 
   return (
     <>
       <HeroSlider slides={site.hero} logo={site.logo} />
 
-      {/* Categories */}
-      <HomeMotion variant="categories" className="bg-background px-6 py-24 md:px-12 md:py-32">
+      {/* The three main lines of business */}
+      <HomeMotion variant="categories" className="bg-background px-6 py-20 md:px-12 md:py-28">
         <div className="mx-auto max-w-7xl">
           <div data-anim="heading">
-            <SectionHeading animate={false} eyebrow="The Collection" title="Explore Our Categories" link={{ href: "/collection" }} />
+            <SectionHeading animate={false} eyebrow="What We Do" title="Paintings, Portraits & Hotel Art" link={{ href: "/collection" }} />
           </div>
-          <div data-anim="grid" className="grid gap-4 md:grid-cols-[1.4fr_1fr] md:gap-6">
-            {bigCat && <CategoryTile c={bigCat} big />}
-            <div className="grid gap-4 md:gap-6">
-              {otherCats.map((c) => (
-                <CategoryTile key={c.slug} c={c} />
-              ))}
-            </div>
+          <div data-anim="grid" className="grid gap-8 md:grid-cols-3 md:gap-6">
+            {primaryCategories.map((c, i) => (
+              <BusinessPanel key={c.slug} c={c} number={i + 1} />
+            ))}
           </div>
+          <p className="mt-12 flex flex-wrap items-center justify-center gap-3 text-sm text-text-muted">
+            Also in the collection
+            {otherCategories.map((c) => (
+              <Link key={c.slug} href={`/collection/${c.slug}`} className="rounded-full border border-border px-4 py-1.5 text-xs text-text-secondary transition-colors hover:border-accent hover:text-accent">
+                {c.name} ({worksInCategory(c.id).length})
+              </Link>
+            ))}
+          </p>
         </div>
       </HomeMotion>
 
@@ -48,7 +55,7 @@ export default function HomePage() {
       <HomeMotion variant="works" className="bg-surface py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-6 md:px-12">
           <div data-anim="heading">
-            <SectionHeading animate={false} eyebrow="Gallery" title="Selected Works" link={{ href: "/collection/paintings" }} />
+            <SectionHeading animate={false} eyebrow="Gallery" title="Selected Works" link={{ href: "/collection/realistic-paintings" }} />
           </div>
         </div>
         <div className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 md:px-[max(3rem,calc((100vw-80rem)/2+3rem))]">
@@ -191,27 +198,31 @@ function IconDot({ children }: { children: React.ReactNode }) {
   return <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">{children}</span>;
 }
 
-function CategoryTile({ c, big = false }: { c: (typeof categories)[number]; big?: boolean }) {
+function BusinessPanel({ c, number }: { c: Category; number: number }) {
   const count = worksInCategory(c.id).length;
+  const href = `/collection/${c.slug}`;
   return (
-    <Link
-      data-anim="card"
-      href={`/collection/${c.slug}`}
-      className={`group relative block overflow-hidden rounded-2xl bg-ink ${big ? "aspect-[4/3] md:aspect-auto md:min-h-[520px]" : "aspect-[16/9] md:aspect-auto md:min-h-[247px]"}`}
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={thumb(c.image)} alt={c.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
-        <div>
-          <p className="text-[10px] uppercase tracking-[0.25em] text-white/60">{count} works</p>
-          <h3 className={`mt-1 font-light text-white ${big ? "text-3xl md:text-4xl" : "text-2xl"}`}>{c.name}</h3>
-          <p className="mt-1 line-clamp-2 max-w-md text-xs text-white/70">{c.description}</p>
+    <article data-anim="card" className="flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
+      <Link href={href} className="group relative block aspect-[4/5] overflow-hidden bg-ink" aria-label={`View ${c.name}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={thumb(c.image)} alt={c.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 p-5">
+          <p className="text-[10px] uppercase tracking-[0.25em] text-gold-light">
+            {String(number).padStart(2, "0")} · {count} {count === 1 ? "work" : "works"}
+          </p>
+          <h3 className="mt-2 text-2xl font-light text-white lg:text-3xl">{c.name}</h3>
         </div>
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-colors group-hover:bg-white group-hover:text-ink">
-          <ArrowUpRight className="h-4 w-4" />
-        </span>
+      </Link>
+      <div className="flex flex-1 flex-col gap-4 p-5">
+        <p className="flex-1 text-sm leading-relaxed text-text-secondary">{c.description}</p>
+        <Link href={href} className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:text-accent">
+          View {c.name} <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+        <div className="border-t border-border pt-4 text-text-secondary">
+          <EnquiryButtons category={c} compact />
+        </div>
       </div>
-    </Link>
+    </article>
   );
 }

@@ -164,7 +164,7 @@ async function main() {
     })
   }
   const works3d = await galleryPage('3d-art-works', '3d-art-works', '3D Art Work', '3D')
-  const unique = await galleryPage('unique-works', 'unique-works', 'Unique Work', 'UW')
+  const unique = await galleryPage('unique-works', 'unique-works', 'Outdoor Project', 'UW')
 
   // ------------------------------------------------------------- home/about
   const home = (await get(SRC + '/'))?.toString('utf8') || ''
@@ -198,7 +198,7 @@ async function main() {
   const categories = [
     { id: 'paintings', slug: 'paintings', name: 'Paintings', description: 'Original works on canvas and paper from the gallery collection — oil, acrylic, mixed media and watercolour.', image: firstImage(artworks.filter((a) => a.selected)) || firstImage(artworks) },
     { id: '3d-art-works', slug: '3d-art-works', name: '3D Art Works', description: 'Three-dimensional art works from the gallery.', image: firstImage(works3d) },
-    { id: 'unique-works', slug: 'unique-works', name: 'Unique Works', description: 'Unique and outdoor artworks from the gallery.', image: firstImage(unique) },
+    { id: 'unique-works', slug: 'unique-works', name: 'Outdoor Projects', description: 'Outdoor and unique projects from the gallery.', image: firstImage(unique) },
   ].filter((c) => c.image)
 
   const db = {
