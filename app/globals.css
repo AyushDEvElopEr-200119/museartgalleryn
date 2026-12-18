@@ -81,6 +81,14 @@ body {
   visibility: hidden;
 }
 
+/* Collection page intro (components/collection/CollectionIntro.tsx): parts that
+   animate in stay hidden until GSAP shows them. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-intro] {
+    visibility: hidden;
+  }
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }

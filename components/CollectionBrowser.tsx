@@ -15,7 +15,7 @@ type Cat = { id: string; slug: string; name: string };
  * and paging. Everything runs in the browser on data baked into the page;
  * the current filters are kept in the URL (?q=&category=&medium=&availability=&sort=&page=).
  */
-export default function CollectionBrowser({ artworks, categories, title }: { artworks: ArtworkSummary[]; categories?: Cat[]; title: string }) {
+export default function CollectionBrowser({ artworks, categories, title }: { artworks: ArtworkSummary[]; categories?: Cat[]; title?: string }) {
   const params = useSearchParams();
   const [q, setQ] = useState(params.get("q") ?? "");
   const [category, setCategory] = useState(params.get("category") ?? "");
@@ -94,7 +94,7 @@ export default function CollectionBrowser({ artworks, categories, title }: { art
     <div ref={top} className="scroll-mt-28">
       <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
-          <h2 className="text-2xl font-light text-foreground md:text-3xl">{title}</h2>
+          {title && <h2 className="text-2xl font-light text-foreground md:text-3xl">{title}</h2>}
           <p className="mt-1 text-sm text-text-muted">
             {list.length} {list.length === 1 ? "piece" : "pieces"}
           </p>
