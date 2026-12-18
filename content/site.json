@@ -16,7 +16,8 @@
     "twitter": "https://x.com/muse_gallerie",
     "linkedin": "https://www.linkedin.com/company/muse-gallerie/about/"
   },
-  "logo": "/media/gallerie/brand/logo-black.png",
+  "logo": "/media/gallerie/brand/logo-light.png",
+  "logoDark": "/media/gallerie/brand/logo-dark.png",
   "footerText": "Inspiring Oman — an art gallery in Muscat, Sultanate of Oman.",
   "hero": [
     {

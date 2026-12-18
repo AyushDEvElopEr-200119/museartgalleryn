@@ -24,10 +24,14 @@ import {
 export default function HomePage() {
   const works = selectedWorks();
   const featured = artists.filter((a) => a.featured).slice(0, 8);
+  const heroSlides = site.hero.map((s) => {
+    const category = [...primaryCategories, ...otherCategories].find((c) => s.cta.href === `/collection/${c.slug}`);
+    return { ...s, thumbs: s.images.map(thumb), count: category ? worksInCategory(category.id).length : 0 };
+  });
 
   return (
     <>
-      <HeroSlider slides={site.hero} logo={site.logo} />
+      <HeroSlider slides={heroSlides} whatsapp={whatsappLink()} />
 
       {/* The three main lines of business */}
       <HomeMotion variant="categories" className="bg-background px-6 py-20 md:px-12 md:py-28">

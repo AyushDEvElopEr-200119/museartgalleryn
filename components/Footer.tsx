@@ -42,7 +42,7 @@ export default function Footer() {
           <div className="grid gap-10 md:grid-cols-12 md:gap-6">
             <div className="md:col-span-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={site.logo} alt={site.name} className="h-24 w-auto" />
+              <img src={site.logoDark} alt={site.name} className="h-28 w-auto" />
               <p className="mt-5 max-w-xs text-sm leading-[1.8] text-[#6B5F53]">{site.footerText}</p>
               <div className="mt-6 flex items-center gap-3">
                 {socials.map(({ label, href, Icon }) => (
