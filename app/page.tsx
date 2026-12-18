@@ -31,7 +31,7 @@ export default function HomePage() {
 
   return (
     <>
-      <HeroSlider slides={heroSlides} whatsapp={whatsappLink()} />
+      <HeroSlider intro={site.heroIntro} slides={heroSlides} whatsapp={whatsappLink()} />
 
       {/* The three main lines of business */}
       <HomeMotion variant="categories" className="bg-background px-6 py-20 md:px-12 md:py-28">

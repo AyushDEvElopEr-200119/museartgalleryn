@@ -3,7 +3,7 @@ import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
-import { NAV, site } from "@/lib/data";
+import { NAV, site, whatsappLink } from "@/lib/data";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="flex min-h-full flex-col">
         <SmoothScroll />
-        <Header nav={NAV} logo={site.logoDark} name={site.name} />
+        <Header nav={NAV} logo={site.logoDark} logoLight={site.logo} name={site.name} enquire={whatsappLink()} />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

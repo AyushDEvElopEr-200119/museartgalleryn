@@ -19,6 +19,12 @@
   "logo": "/media/gallerie/brand/logo-light.png",
   "logoDark": "/media/gallerie/brand/logo-dark.png",
   "footerText": "Inspiring Oman — an art gallery in Muscat, Sultanate of Oman.",
+  "heroIntro": {
+    "eyebrow": "Muscat · Sultanate of Oman",
+    "title": ["Art inspired", "by Oman"],
+    "text": "Original paintings, commissioned portraits and hotel art, painted by hand in our Muscat studio.",
+    "cta": { "label": "Explore the collection", "href": "/collection" }
+  },
   "hero": [
     {
       "eyebrow": "Inspiring Oman",
