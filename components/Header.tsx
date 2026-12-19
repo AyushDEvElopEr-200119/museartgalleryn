@@ -11,17 +11,16 @@ type Item = { label: string; href: string; submenu?: { label: string; href: stri
 /**
  * Site header: logo at the left, the links in a rounded pill at the centre and
  * an enquiry button at the right. On the home page it floats, see-through,
- * over the dark hero and turns solid once the hero has scrolled away; on other
- * pages it is solid from the start. Below `lg` the links move into a
+ * over the light hero and turns solid once the page scrolls; on other pages
+ * it is solid from the start. Below `lg` the links move into a
  * full-screen menu.
  */
-export default function Header({ nav, logo, logoLight, name, enquire }: { nav: Item[]; logo: string; logoLight: string; name: string; enquire: string }) {
+export default function Header({ nav, logo, name, enquire }: { nav: Item[]; logo: string; logoLight: string; name: string; enquire: string }) {
   const pathname = usePathname();
   const home = pathname === "/";
   const [open, setOpen] = useState(false);
   const [openSub, setOpenSub] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [pastHero, setPastHero] = useState(false);
 
   const [lastPath, setLastPath] = useState(pathname);
   if (lastPath !== pathname) {
@@ -33,7 +32,6 @@ export default function Header({ nav, logo, logoLight, name, enquire }: { nav: I
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
-      setPastHero(window.scrollY > window.innerHeight - 120);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -51,25 +49,21 @@ export default function Header({ nav, logo, logoLight, name, enquire }: { nav: I
   }, [open]);
 
   const active = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
-  /** Light text over the home hero; dark everywhere else, and while the menu is open. */
-  const dark = home && !pastHero && !open;
+  /** See-through over the top of the light home hero; solid once scrolled, on other pages, and while the menu is open. */
+  const clear = home && !scrolled && !open;
 
-  const tone = dark
-    ? { link: "text-white/80 hover:text-white", on: "text-gold-light", pill: "border-white/15 bg-white/[0.07]" }
-    : { link: "text-ink/75 hover:text-accent", on: "text-accent", pill: "border-ink/10 bg-white/60" };
+  const tone = { link: "text-ink/75 hover:text-accent", on: "text-accent", pill: "border-ink/10 bg-white/60" };
 
   return (
     <header
       className={`${home ? "fixed" : "sticky"} top-0 z-50 w-full transition-[background-color,border-color,box-shadow] duration-500 ${
-        dark ? "border-b border-transparent bg-transparent" : `border-b bg-[#f7f3ec] ${scrolled ? "border-gold/40 shadow-[0_8px_30px_-18px_rgba(26,23,20,0.35)]" : "border-ink/[0.07]"}`
+        clear ? "border-b border-transparent bg-transparent" : `border-b bg-[#f7f3ec] ${scrolled ? "border-gold/40 shadow-[0_8px_30px_-18px_rgba(26,23,20,0.35)]" : "border-ink/[0.07]"}`
       }`}
     >
       <nav className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto] items-center gap-6 px-6 md:h-24 md:px-12 lg:grid-cols-[1fr_auto_1fr]">
         <Link href="/" aria-label={`${name} home`} className="relative h-14 w-14 shrink-0 justify-self-start transition-opacity duration-300 hover:opacity-85 md:h-16 md:w-16">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logo} alt={name} width={640} height={640} className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${dark ? "opacity-0" : "opacity-100"}`} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logoLight} alt="" aria-hidden width={640} height={640} className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${dark ? "opacity-100" : "opacity-0"}`} />
+          <img src={logo} alt={name} width={640} height={640} className="absolute inset-0 h-full w-full" />
         </Link>
 
         <ul className={`hidden items-center gap-1 whitespace-nowrap rounded-full border p-1.5 backdrop-blur-md transition-colors duration-500 lg:flex ${tone.pill}`}>
@@ -104,7 +98,7 @@ export default function Header({ nav, logo, logoLight, name, enquire }: { nav: I
                   href={item.href}
                   aria-current={active(item.href) ? "page" : undefined}
                   className={`block rounded-full px-4 py-2 text-[13px] tracking-wide transition-colors ${
-                    active(item.href) ? `${tone.on} ${dark ? "bg-white/10" : "bg-ink/[0.05]"}` : tone.link
+                    active(item.href) ? `${tone.on} bg-ink/[0.05]` : tone.link
                   }`}
                 >
                   {item.label}
@@ -119,21 +113,17 @@ export default function Header({ nav, logo, logoLight, name, enquire }: { nav: I
             href={enquire}
             target="_blank"
             rel="noopener noreferrer"
-            className={`group hidden items-center gap-3 rounded-full py-1.5 pl-5 pr-1.5 text-[13px] font-medium transition-colors duration-300 sm:inline-flex ${
-              dark ? "bg-[#f6f1e7] text-ink hover:bg-gold-light" : "bg-ink text-[#f6f1e7] hover:bg-accent"
-            }`}
+            className={`group hidden items-center gap-3 rounded-full py-1.5 pl-5 pr-1.5 text-[13px] font-medium transition-colors duration-300 sm:inline-flex bg-ink text-[#f6f1e7] hover:bg-accent`}
           >
             Enquire
-            <span className={`flex h-7 w-7 items-center justify-center rounded-full transition-transform duration-500 group-hover:rotate-45 ${dark ? "bg-ink text-[#f6f1e7]" : "bg-gold-light text-ink"}`}>
+            <span className={`flex h-7 w-7 items-center justify-center rounded-full transition-transform duration-500 group-hover:rotate-45 bg-gold-light text-ink`}>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </span>
           </a>
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors lg:hidden ${
-              dark ? "border-white/30 text-white hover:border-gold-light hover:text-gold-light" : "border-ink/20 text-ink/80 hover:border-accent hover:text-accent"
-            }`}
+            className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors lg:hidden border-ink/20 text-ink/80 hover:border-accent hover:text-accent`}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >

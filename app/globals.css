@@ -77,10 +77,41 @@ body {
 
 
 /* Home hero and collection intro: parts that animate in stay hidden until
-   GSAP shows them. */
+   GSAP shows them. The animation is a safety net: if the GSAP timeline is
+   interrupted (a hot reload, a script error), they still appear after 3s
+   instead of leaving an empty gap in the hero. */
 @media (prefers-reduced-motion: no-preference) {
   .js [data-intro] {
     visibility: hidden;
+    animation: intro-reveal 0s 3s forwards;
+  }
+}
+@keyframes intro-reveal {
+  to {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+/* Home hero: the line under the active collection fills, then the hero moves
+   on to the next one (HeroSlider listens for animationend). With reduced
+   motion it does not run, so the hero stays put. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-progress {
+    animation: hero-progress 6.5s linear forwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-progress {
+    transform: scaleX(1);
+  }
+}
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
