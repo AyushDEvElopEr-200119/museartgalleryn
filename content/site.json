@@ -38,7 +38,8 @@
       "images": [
         "/media/gallerie/2025/12/IMG_3300-1.jpg",
         "/media/gallerie/2025/12/IMG_3305-1.jpg"
-      ]
+      ],
+      "focus": "50% 55%"
     },
     {
       "eyebrow": "Commissioned Art",
@@ -56,7 +57,8 @@
       "aspects": [
         0.7525,
         1.3272
-      ]
+      ],
+      "focus": "50% 4%"
     },
     {
       "eyebrow": "For Hotels",
@@ -73,7 +75,8 @@
         "/media/gallerie/works3/art_work_43.jpg",
         "/media/gallerie/works3/art_work_63.jpg",
         "/media/gallerie/works3/art_work_48.jpg"
-      ]
+      ],
+      "focus": "60% 35%"
     }
   ],
   "covers": {
