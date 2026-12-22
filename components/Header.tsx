@@ -113,7 +113,7 @@ export default function Header({ nav, logo, name, enquire }: { nav: Item[]; logo
             href={enquire}
             target="_blank"
             rel="noopener noreferrer"
-            className={`group hidden items-center gap-3 rounded-full py-1.5 pl-5 pr-1.5 text-[13px] font-medium transition-colors duration-300 sm:inline-flex bg-ink text-[#f6f1e7] hover:bg-accent`}
+            className={`group hidden items-center gap-3 rounded-full py-1.5 pl-5 pr-1.5 text-[13px] font-medium transition-colors duration-300 sm:inline-flex ${home ? "bg-[#16213b]" : "bg-ink"} text-[#f6f1e7] hover:bg-accent`}
           >
             Enquire
             <span className={`flex h-7 w-7 items-center justify-center rounded-full transition-transform duration-500 group-hover:rotate-45 bg-gold-light text-ink`}>
